@@ -49,7 +49,8 @@
 <footer class="text-center py-4 mt-auto">
 
     <p class="text-center text-body-secondary">&copy; 2027 @yield('title_app'). Todos los derechos reservados.</p>
-    <p class="text-center text-body-secondary">Aplicación web @yield('title_app').</p>
+    <!-- Nombre de la Aplicación Web definido con la directiva section() -->
+    <p class="text-center text-body-secondary">@yield('title_app').</p>
     <p class="text-center text-body-secondary">Proyecto educativo desarrollado con Laravel.</p>
 </footer>
 
