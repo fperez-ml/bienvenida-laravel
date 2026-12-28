@@ -15,10 +15,10 @@ Contenido principal la página de bienvenida
 -->
 
 @section('contenido_principal')
-    <header>
-        <h1>Bienvenid@ a la web @yield('title_app')</h1>
-    </header>
-    <p>Nos alegra que estés aquí. Este es un espacio pensado para compartir información, descubrir novedades y explorar contenidos de interés.</p>
+
+    <h1>Bienvenid@ a la web @yield('title_app')</h1>
+    <p>Nos alegra que estés aquí. Este es un espacio pensado para compartir información, descubrir novedades y explorar
+        contenidos de interés.</p>
     <p>Te invitamos a navegar por nuestras secciones y conocer todo lo que tenemos preparado para ti.</p>
 @endsection
 
