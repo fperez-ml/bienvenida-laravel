@@ -7,21 +7,28 @@
 
 <!-- Creamos la sección navegacion basada en el componente Nav de Bootstrap -->
 <header>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <nav class="navbar navbar-expand-lg" style="background-color: #e3f2fd;" data-bs-theme="light">
         <div class="container-fluid">
             <!-- Sección de Logo -->
             <a class="navbar-brand" href="{{ route('welcome') }}">
                 <img class="logo" src="{{ asset('img/logo.png') }}">
             </a>
 
-            <!-- Opciones del menú -->
+            <!--
+
+            Opciones del menú
+            Además usamos la sentencia if ternary para hacer que muestre como active la opción de menú relacionada
+            con la ruta de acceso
+            -->
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('welcome') }}">Inicio</a>
+                        <!--  La request tiene la ruta home entonces mostramos como activo está opción de menu -->
+                        <a class="nav-link {{ request()->routeIs('welcome') ? 'active' : '' }}"  href="{{ route('welcome') }}">Inicio</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('about') }}">Sobre Nosotros</a>
+                        <!--  La request tiene la ruta about entonces mostramos como activo está opción de menu -->
+                        <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">Sobre Nosotros</a>
                     </li>
                 </ul>
             </div>
