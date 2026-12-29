@@ -28,6 +28,10 @@
                     </li>
                     <li class="nav-item">
                         <!--  La request tiene la ruta about entonces mostramos como activo está opción de menu -->
+                        <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('forms.sugerencias.create') }}">Sugerencias</a>
+                    </li>
+                    <li class="nav-item">
+                        <!--  La request tiene la ruta about entonces mostramos como activo está opción de menu -->
                         <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">Sobre Nosotros</a>
                     </li>
                 </ul>
@@ -45,7 +49,6 @@
 
 <!-- Pie de página siguiendo el estandar HTML5 -->
 
-<!-- <footer class="container-fluid py-3 my-4"> -->
 <footer class="text-center py-4 mt-auto">
 
     <p class="text-center text-body-secondary">&copy; 2027 @yield('title_app'). Todos los derechos reservados.</p>
