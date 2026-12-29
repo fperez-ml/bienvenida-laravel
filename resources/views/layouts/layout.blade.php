@@ -28,7 +28,7 @@
                     </li>
                     <li class="nav-item">
                         <!--  La request tiene la ruta about entonces mostramos como activo está opción de menu -->
-                        <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('forms.sugerencias.create') }}">Sugerencias</a>
+                        <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('sugerencias.create') }}">Sugerencias</a>
                     </li>
                     <li class="nav-item">
                         <!--  La request tiene la ruta about entonces mostramos como activo está opción de menu -->
