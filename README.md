@@ -2,8 +2,8 @@
 
 Proyecto Demo sobre Laravel
 
-El código de esta rama aborda, o hasta este commit, la creación de plantillas layouts y como extenderlos dentro de la aplicación
+El código de esta rama o commit aborda los formularios y controladores **sin persistir la información** en la base de datos
 
-**IMPORTANTE:** Por simpliciadad las webs no incluyen hojas de estilo CSS
+
 
 
