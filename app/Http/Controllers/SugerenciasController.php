@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Sugerencia;
 use Illuminate\Http\Request;
 
 class SugerenciasController extends Controller
@@ -33,11 +34,29 @@ class SugerenciasController extends Controller
                 'description' => ['required', 'min:100'],
             ]
         );
+
+        /*
+         * Creamos un objeto sugerencia
+         * */
+        $sugerencia = new Sugerencia();
+
+        $sugerencia->title = $request->input('title');
+        $sugerencia->description = $request->input('description');
+
+        /*
+         * Persistimos el objeto en la base de datos
+         * */
+        $sugerencia->save();
+
+        /*
+         * Por simplicidad en el proceso de debug.
+         * Modificamos el mensaje para tomar los valores de los atributos del objeto sugerencia
+         * */
         return redirect()
             ->route('sugerencias.create')
             ->with('success', '¡Sugerencia enviada! ' .
-                'Título: ' . $request->input('title') .
-                ' Descripción: ' . $request->input('description'));
+                'Título: ' . $sugerencia->title .
+                ' Descripción: ' . $sugerencia->description);
     }
 
     /**

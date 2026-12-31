@@ -71,9 +71,4 @@
             <button type="submit" class="btn btn-primary">Enviar</button>
         </form>
     </div>
-    {{-- TODO eliminar este mensaje en futras versiones --}}
-    <div class="alert alert-warning" role="alert">
-        <p><strong>IMPORTANTE:</strong> Esta versi&oacute;n del formulario se centra en la validaci&oacute;n</p>
-        <p><strong>NO ALMACENA DATOS</strong></p>
-    </div>
 @endsection
