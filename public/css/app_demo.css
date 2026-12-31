@@ -5,3 +5,11 @@
     width:100px;
     height:100px;
 }
+
+th[data-field="id"] {
+    min-width: 60px;
+}
+
+th[data-field="title"] {
+    min-width: 200px;
+}

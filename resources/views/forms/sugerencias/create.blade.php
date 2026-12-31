@@ -1,6 +1,6 @@
 @extends('layouts.layout')
 
-@section('title_app', 'Sugerencias')
+@section('title_app', 'Aplicación Demo en Laravel. Sugerencias')
 
 <!-- Nuestro contenido principal en esta vista será el formulario -->
 @section('contenido_principal')

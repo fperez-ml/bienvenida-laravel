@@ -64,7 +64,8 @@ class SugerenciasController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $sugerencia = Sugerencia::where('id', $id)->firstOrFail();
+        return view('forms.sugerencias.show', ['sugerencia' => $sugerencia]);
     }
 
     /**
