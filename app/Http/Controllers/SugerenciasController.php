@@ -35,6 +35,13 @@ class SugerenciasController extends Controller
      */
     public function store(Request $request)
     {
+        /*
+         * TODO refactorizar validaciones mediante la creación de un Form Requests
+         * Más información, https://laravel.com/php/docs/validation#creating-form-requests
+         * php artisan make:request SugerenciaFormRequest
+         *
+         * NOTA: este formulario es similar en crear y update
+         * */
         $request->validate(
             [
                 'title' => 'required',
@@ -44,7 +51,17 @@ class SugerenciasController extends Controller
 
         /*
          * Creamos un objeto sugerencia
+         *
+         * TODO refactorizar la creación del objeto mediante Asignación masiva Mass Assignment
+         *
+         * $sugerencia = Sugerencia::create(
+         *  'title' => $request->input('title');
+         *  'description' => $request->input('description');
+         * );
+         *
          * */
+
+
         $sugerencia = new Sugerencia();
 
         $sugerencia->title = $request->input('title');
