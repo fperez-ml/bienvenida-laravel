@@ -131,6 +131,18 @@ class SugerenciasController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        /*
+        * Recuperamos la sugerencia de la base de datos
+        * IMPORTANTE: Es necesario recuperarlo ya que existe una probabilidad de que otro usuario la haya borrado
+        * */
+        $sugerencia = Sugerencia::findOrFail($id);
+        /*
+         * El metodo `delete()` borrará permanentemente de la baes de datos la sugerencia
+         * */
+        $sugerencia->delete();
+
+        return redirect()
+            ->route('welcome')
+            ->with('success', 'Sugerencia con ID: '. $id . ' eliminada!');
     }
 }

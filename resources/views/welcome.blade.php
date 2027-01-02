@@ -15,6 +15,12 @@ Contenido principal la página de bienvenida
 -->
 
 @section('contenido_principal')
+    @if(session('success'))
+        <div class="alert alert-success" role="alert">
+            {{ session('success')  }}
+        </div>
+    @endif
+
     <div class="mb-3">
         <h1>Bienvenid@ a la web @yield('title_app')</h1>
         <p>Nos alegra que estés aquí. Este es un espacio pensado para compartir información, descubrir novedades y
