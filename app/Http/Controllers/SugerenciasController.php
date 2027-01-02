@@ -5,6 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\Sugerencia;
 use Illuminate\Http\Request;
 
+/*
+ * TODO refacotorizar los metodos para usar https://laravel.com/php/docs/routing#route-model-binding.
+ * Por simplicidad pedagógica esta versión no lo implementa, ya que route-mode-binding consulta la base de datos
+ * mediante un proceso background
+ * */
+
+
 class SugerenciasController extends Controller
 {
     /**
@@ -73,7 +80,11 @@ class SugerenciasController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        /*
+         * El objetivo de esta acción es renderizar un formulario para editar un post
+         *
+         * */
+        return view('forms.sugerencias.edit', ['sugerencia' => Sugerencia::where('id', $id)->firstOrFail()]);
     }
 
     /**
@@ -81,7 +92,38 @@ class SugerenciasController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        /*
+         * Mantenemos las mismas validaciones que para crear una nueva sugerencia
+         * */
+        $request->validate(
+            [
+                'title' => 'required',
+                'description' => ['required', 'min:100'],
+            ]
+        );
+
+        /*
+         * Recuperamos la sugerencia de la base de datos
+         * IMPORTANTE: Es necesario recuperarlo ya que existe una probabilidad de que otro usuario la haya borrado
+         * */
+
+        $sugerencia = Sugerencia::findOrFail($id);
+
+        /*
+         * Actualizamos los datos de la sugerencias con los valores obtenidos del formulario
+         * */
+        $sugerencia->title = $request->input('title');
+        $sugerencia->description = $request->input('description');
+
+        /*
+         * Actualizamos el registro mediante `save()`
+         * */
+        $sugerencia->save();
+
+        return redirect()
+            ->route('sugerencias.show', ['sugerencia' => $sugerencia->id])
+            ->with('success', 'Sugerencia actualizada!');
+
     }
 
     /**

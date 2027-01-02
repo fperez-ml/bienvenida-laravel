@@ -61,7 +61,8 @@
 
             <div class="mb-3">
                 <label for="description">Descripci&oacute;n</label>
-                <textarea class="form-control" id="description" name="description" rows="3">{{ old('description')  }}</textarea>
+                <textarea class="form-control" id="description" name="description" rows="3"
+                          minlength="100">{{ old('description')  }}</textarea>
                 {{-- Error relacionado con el campo --}}
                 @error('description')
                 <p class="text-danger"> {{ $message }} </p>

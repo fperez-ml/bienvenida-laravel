@@ -16,4 +16,4 @@ Route::get('/about', [StaticContentController::class, 'about'])->name('about');
 /*
  * El controlador SugerenciasController vinculará todas las rutas relacionadas con las operaciones CRUD.
  * */
-Route::resource('sugerencias', SugerenciasController::class)->except('edit');
+Route::resource('sugerencias', SugerenciasController::class);
