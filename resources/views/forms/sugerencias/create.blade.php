@@ -1,6 +1,6 @@
 @extends('layouts.layout')
 
-@section('title_app', 'Sugerencias')
+@section('title_app', 'Aplicación Demo en Laravel. Sugerencias')
 
 <!-- Nuestro contenido principal en esta vista será el formulario -->
 @section('contenido_principal')
@@ -61,7 +61,8 @@
 
             <div class="mb-3">
                 <label for="description">Descripci&oacute;n</label>
-                <textarea class="form-control" id="description" name="description" rows="3">{{ old('description')  }}</textarea>
+                <textarea class="form-control" id="description" name="description" rows="3"
+                          minlength="100">{{ old('description')  }}</textarea>
                 {{-- Error relacionado con el campo --}}
                 @error('description')
                 <p class="text-danger"> {{ $message }} </p>
@@ -70,10 +71,5 @@
 
             <button type="submit" class="btn btn-primary">Enviar</button>
         </form>
-    </div>
-    {{-- TODO eliminar este mensaje en futras versiones --}}
-    <div class="alert alert-warning" role="alert">
-        <p><strong>IMPORTANTE:</strong> Esta versi&oacute;n del formulario se centra en la validaci&oacute;n</p>
-        <p><strong>NO ALMACENA DATOS</strong></p>
     </div>
 @endsection

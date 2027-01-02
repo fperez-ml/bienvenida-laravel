@@ -2,6 +2,8 @@
 <head>
     <title>App - @yield('title_app')</title>
     <link rel="stylesheet" href="{{ asset('css/app_demo.css')  }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-table@1.28.0/dist/bootstrap-table.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-table@1.28.0/dist/bootstrap-table.min.js"></script>
 </head>
 <body class="d-flex flex-column min-vh-100">
 

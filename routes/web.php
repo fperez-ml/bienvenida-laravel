@@ -14,7 +14,6 @@ Route::get('/about', [StaticContentController::class, 'about'])->name('about');
 
 // FORMULARIOS
 /*
- * El controlador SugerenciasController vinculará todas las rutas relacionadas con las operaciones CRUD. Sin embargo,
- * para esta aplicación solo es necesario las rutas create y store
+ * El controlador SugerenciasController vinculará todas las rutas relacionadas con las operaciones CRUD.
  * */
-Route::resource('sugerencias', SugerenciasController::class)->only(['create', 'store']);
+Route::resource('sugerencias', SugerenciasController::class);

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Sugerencia;
 use Illuminate\Http\Request;
 
 /*
@@ -11,7 +12,13 @@ use Illuminate\Http\Request;
 class StaticContentController extends Controller
 {
     public function welcome(){
-        return view('welcome');
+
+        /*
+         * Recuperamos todos los registros (retrive)
+         * IMPORTANTE: por simplicidad, no se aborda traer bloques de registros para paginar
+         * */
+        $sugerencias = Sugerencia::all();
+        return view('welcome', [ 'sugerencias' => $sugerencias ]);
     }
 
     public function about(){
